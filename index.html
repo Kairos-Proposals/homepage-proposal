@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ホームページ制作提案書 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0A0A0A;
+  --dark: #111318;
+  --dark-mid: #1C2028;
+  --accent: #4FFFA4;
+  --accent-dim: rgba(79,255,164,0.12);
+  --accent-border: rgba(79,255,164,0.3);
+  --white: #FFFFFF;
+  --gray: #8A8F9A;
+  --cream: #F7F7F5;
+  --text-dark: #1A1C22;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 24px;
+  position: relative;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(79,255,164,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,255,164,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,255,164,0.07) 0%, transparent 70%);
+  top: -150px;
+  right: -150px;
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 2px;
+  padding: 6px 14px;
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 40px;
+  width: fit-content;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.hero-tagline {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 9vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  letter-spacing: -0.03em;
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.9;
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+.hero-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 48px;
+}
+
+.tech-pill {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+  font-family: 'DM Mono', monospace;
+}
+
+.tech-pill.hi {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 4px;
+  overflow: hidden;
+  max-width: 440px;
+}
+
+.metric {
+  background: #1C2028;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.metric-val {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 18px;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.metric-label {
+  font-size: 10px;
+  color: var(--gray);
+  line-height: 1.4;
+}
+
+/* SECTION */
+.section {
+  padding: 72px 24px;
+}
+
+.sec-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.sec-body {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--gray);
+}
+
+/* INSIGHT */
+.insight { background: var(--dark-mid); }
+
+.insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.insight-item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 14px;
+  padding: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+
+.insight-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.insight-item h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.insight-item p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+/* TECH */
+.tech-section { background: var(--black); }
+
+.tech-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.tech-row {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  background: var(--dark-mid);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px;
+  padding: 18px 20px;
+  align-items: start;
+}
+
+.tech-icon { font-size: 20px; text-align: center; margin-top: 2px; }
+
+.tech-row h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.tech-row p {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* ESTIMATE */
+.estimate { background: var(--dark-mid); }
+
+.estimate-card {
+  background: var(--dark);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 32px;
+}
+
+.estimate-header {
+  padding: 22px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.estimate-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.estimate-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.estimate-price small {
+  font-size: 11px;
+  color: var(--gray);
+  margin-left: 4px;
+}
+
+.estimate-body { padding: 20px 24px; }
+
+.estimate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+}
+
+.estimate-row:last-child { border-bottom: none; }
+.estimate-row-label { color: var(--gray); }
+.estimate-row-val { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--white); }
+
+.estimate-note {
+  margin-top: 18px;
+  padding: 13px 15px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  border-radius: 3px;
+  font-size: 12px;
+  color: var(--accent);
+  line-height: 1.7;
+}
+
+/* PROCESS */
+.process-section { background: var(--black); }
+
+.process-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 32px;
+}
+
+.process-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  padding-bottom: 24px;
+}
+
+.process-item:last-child { padding-bottom: 0; }
+
+.p-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.p-num {
+  width: 34px;
+  height: 34px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.p-line {
+  width: 1px;
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  margin-top: 6px;
+}
+
+.process-item:last-child .p-line { display: none; }
+
+.p-content { padding-top: 4px; }
+
+.p-content h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.p-content p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+.p-duration {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-top: 6px;
+}
+
+/* PORTFOLIO */
+.portfolio-section { background: var(--dark-mid); }
+
+.portfolio-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.portfolio-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--dark);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 16px 20px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.portfolio-link:hover { border-color: var(--accent-border); }
+
+.portfolio-link h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+
+.portfolio-link p {
+  font-size: 11px;
+  color: var(--gray);
+  font-family: 'DM Mono', monospace;
+}
+
+.portfolio-arrow { color: var(--accent); font-size: 16px; }
+
+/* CTA */
+.cta-section {
+  background: var(--black);
+  padding: 72px 24px;
+  text-align: center;
+}
+
+.cta-box {
+  background: var(--dark-mid);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 36px 24px;
+  margin-top: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.cta-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.cta-role {
+  font-size: 11px;
+  color: var(--gray);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 20px;
+}
+
+.cta-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 18px 0;
+}
+
+.cta-message {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.9;
+}
+
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 20px 24px;
+  text-align: center;
+}
+
+footer p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  font-family: 'DM Mono', monospace;
+}
+
+/* PC */
+@media (min-width: 768px) {
+  .hero { padding: 100px 64px; }
+  .hero-glow { width: 800px; height: 800px; top: -300px; right: -300px; }
+
+  .section, .cta-section { padding: 96px 64px; }
+
+  .insight-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .insight-list .insight-item:first-child { grid-column: 1 / -1; }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .process-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .process-item { padding-bottom: 0; }
+
+  .portfolio-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cta-box {
+    max-width: 520px;
+    margin: 32px auto 0;
+    padding: 48px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Kairos — 制作提案書</div>
+  <div class="hero-tagline">WordPress不要。オリジナル構築で、速く・強く・美しく。</div>
+  <h1>Fast.<br>Clean.<br>Scalable.</h1>
+  <p class="hero-sub">
+    React / Next.jsによるオリジナル構築で、表示速度・信頼感・拡張性を兼ね備えた企業ホームページをご提案します。デザインから実装まで一貫対応。
+  </p>
+  <div class="hero-tech">
+    <span class="tech-pill hi">Next.js</span>
+    <span class="tech-pill hi">React</span>
+    <span class="tech-pill">HTML / CSS</span>
+    <span class="tech-pill">JavaScript</span>
+    <span class="tech-pill">静的生成（SSG）</span>
+    <span class="tech-pill">レスポンシブ対応</span>
+  </div>
+  <div class="hero-metrics">
+    <div class="metric">
+      <span class="metric-val">25万〜</span>
+      <span class="metric-label">提案金額（税込・相談可）</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">1〜1.5M</span>
+      <span class="metric-label">納期目安</span>
+    </div>
+    <div class="metric">
+      <span class="metric-val">継続可</span>
+      <span class="metric-label">継続案件歓迎</span>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section class="section insight">
+  <div class="sec-label">Our Insight</div>
+  <h2 class="sec-title">この案件で<br>重要だと感じた点</h2>
+  <p class="sec-body">WordPress不要・オリジナル構築という指定は、単なる技術選定ではなく「長期的な運用品質」への意志だと受け取りました。その意図に応えるための提案です。</p>
+  <div class="insight-list">
+    <div class="insight-item">
+      <div class="insight-num">01</div>
+      <div>
+        <h3>⚡ 表示速度が企業の信頼を作る</h3>
+        <p>WordPressのプラグイン依存を排除し、Next.jsの静的生成（SSG）で構築することでCore Web Vitalsのスコアを大幅に改善できます。表示の速さは離脱率・SEO・ユーザー信頼に直結します。</p>
+      </div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-num">02</div>
+      <div>
+        <h3>🧩 コンポーネント設計が将来を守る</h3>
+        <p>Reactのコンポーネント設計により、ページ追加・デザイン変更・機能拡張がシンプルになります。継続案件を希望されているとのことで、この設計方針は特に重要です。</p>
+      </div>
+    </div>
+    <div class="insight-item">
+      <div class="insight-num">03</div>
+      <div>
+        <h3>📱 スマホファーストで設計する</h3>
+        <p>企業サイトのアクセスの過半数はモバイルです。デザイン段階からスマホ表示を基点に設計し、タブレット・PCへ順に最適化する方針で制作します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="section tech-section">
+  <div class="sec-label">Tech Stack</div>
+  <h2 class="sec-title">技術スタックと<br>実装アプローチ</h2>
+  <div class="tech-grid">
+    <div class="tech-row">
+      <div class="tech-icon">⚛️</div>
+      <div>
+        <h3>Next.js / React</h3>
+        <p>静的生成（SSG）で高速かつSEOに強いサイトを構築。コンポーネントの再利用性も高く、継続運用に適した設計。</p>
+      </div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-icon">🎨</div>
+      <div>
+        <h3>HTML / CSS / JavaScript</h3>
+        <p>フレームワーク依存を最小化した堅牢なスタイリング。保守しやすいCSS設計で長期運用にも対応。</p>
+      </div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-icon">📐</div>
+      <div>
+        <h3>レスポンシブデザイン</h3>
+        <p>スマホ・タブレット・PCすべてに対応。モバイルファーストで設計し、各デバイスで最適な表示を実現。</p>
+      </div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-icon">📬</div>
+      <div>
+        <h3>お問い合わせフォーム</h3>
+        <p>要件に合わせてNetlify Forms・Formspree・バックエンド連携など最適な方法をご提案します。</p>
+      </div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-icon">🚀</div>
+      <div>
+        <h3>表示速度最適化</h3>
+        <p>画像最適化・遅延読み込み・コード分割により、Lighthouseスコア90以上を目標に実装します。</p>
+      </div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-icon">🔧</div>
+      <div>
+        <h3>継続運用サポート</h3>
+        <p>納品後のページ追加・コンテンツ更新・機能追加に対応。継続的なお取引も歓迎しております。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="section estimate">
+  <div class="sec-label">Estimate</div>
+  <h2 class="sec-title">ご提案金額</h2>
+  <p class="sec-body">ページ数・機能・アニメーション量によって調整可能です。まずはヒアリング後に詳細見積もりをご提示します。</p>
+  <div class="estimate-card">
+    <div class="estimate-header">
+      <h3>標準構成プラン</h3>
+      <div class="estimate-price">25万円<small>税込・相談可</small></div>
+    </div>
+    <div class="estimate-body">
+      <div class="estimate-row">
+        <span class="estimate-row-label">TOPページ＋下層ページ制作</span>
+        <span class="estimate-row-val">込み</span>
+      </div>
+      <div class="estimate-row">
+        <span class="estimate-row-label">レスポンシブ対応（スマホ・タブレット・PC）</span>
+        <span class="estimate-row-val">込み</span>
+      </div>
+      <div class="estimate-row">
+        <span class="estimate-row-label">お問い合わせフォーム設置</span>
+        <span class="estimate-row-val">込み</span>
+      </div>
+      <div class="estimate-row">
+        <span class="estimate-row-label">表示速度最適化</span>
+        <span class="estimate-row-val">込み</span>
+      </div>
+      <div class="estimate-row">
+        <span class="estimate-row-label">コーディング実装（Next.js / React）</span>
+        <span class="estimate-row-val">込み</span>
+      </div>
+      <div class="estimate-row">
+        <span class="estimate-row-label">納期目安</span>
+        <span class="estimate-row-val">1〜1.5ヶ月</span>
+      </div>
+      <div class="estimate-note">
+        ※ページ数・アニメーション量・機能追加によって金額は変動します。ご予算30万円以内とのことで、内容に応じて柔軟に調整いたします。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process-section">
+  <div class="sec-label">Process</div>
+  <h2 class="sec-title">進め方の流れ</h2>
+  <div class="process-list">
+    <div class="process-item">
+      <div class="p-left">
+        <div class="p-num">01</div>
+        <div class="p-line"></div>
+      </div>
+      <div class="p-content">
+        <h3>ヒアリング・要件確定</h3>
+        <p>ページ構成・デザインイメージ・機能要件・スケジュールをオンラインで丁寧にすり合わせます。</p>
+        <span class="p-duration">〜3〜5日</span>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="p-left">
+        <div class="p-num">02</div>
+        <div class="p-line"></div>
+      </div>
+      <div class="p-content">
+        <h3>デザイン制作・確認</h3>
+        <p>シンプルで信頼感のあるデザイン案を作成。ご確認・修正をいただいたうえで実装に進みます。</p>
+        <span class="p-duration">〜1〜2週間</span>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="p-left">
+        <div class="p-num">03</div>
+        <div class="p-line"></div>
+      </div>
+      <div class="p-content">
+        <h3>コーディング・実装</h3>
+        <p>Next.js / Reactでコーディング。進捗を随時共有しながら実装を進めます。</p>
+        <span class="p-duration">〜2〜3週間</span>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="p-left">
+        <div class="p-num">04</div>
+        <div class="p-line"></div>
+      </div>
+      <div class="p-content">
+        <h3>テスト・修正・納品</h3>
+        <p>各デバイスでの表示・フォーム動作・速度を確認。修正後、本番環境への公開をサポートします。</p>
+        <span class="p-duration">〜1週間</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section portfolio-section">
+  <div class="sec-label">Portfolio</div>
+  <h2 class="sec-title">実績・ポートフォリオ</h2>
+  <div class="portfolio-links">
+    <a href="https://writeful.academy/" target="_blank" rel="noopener" class="portfolio-link">
+      <div>
+        <h4>Webサイト・HP実装実績</h4>
+        <p>writeful.academy</p>
+      </div>
+      <span class="portfolio-arrow">→</span>
+    </a>
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" rel="noopener" class="portfolio-link">
+      <div>
+        <h4>LP・コーポレートサイト実績</h4>
+        <p>kairos-portfolio</p>
+      </div>
+      <span class="portfolio-arrow">→</span>
+    </a>
+    <a href="https://www.origami-ai.site/" target="_blank" rel="noopener" class="portfolio-link">
+      <div>
+        <h4>AI・システム・自動化実績</h4>
+        <p>origami-ai.site</p>
+      </div>
+      <span class="portfolio-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="sec-label" style="text-align:center">Next Step</div>
+  <h2 class="sec-title" style="text-align:center">まず、お話しさせてください</h2>
+  <p class="sec-body" style="text-align:center;max-width:480px;margin:0 auto;">
+    ページ構成・デザインイメージの詳細を確認後、正確なお見積もりをご提示します。継続的なお取引も大歓迎です。
+  </p>
+  <div class="cta-box">
+    <div class="cta-name">渋谷 俊久</div>
+    <div class="cta-role">Web Director / Team Kairos</div>
+    <div class="cta-divider"></div>
+    <p class="cta-message">
+      WordPress不要・オリジナル構築という方針に共感し、ご応募いたしました。<br>パフォーマンスと信頼感を両立したサイト制作に向けて、ぜひご一緒させていただけますと幸いです。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Kairos Web Production Team — Proposal for C＋発注管理様</p>
+</footer>
+
+</body>
+</html>
